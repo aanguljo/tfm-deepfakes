@@ -1,0 +1,16 @@
+# Dades de FaceForensics++: els termes d'ús no en permeten la redistribució
+ffpp/
+work*/
+synthetic_ffpp/
+# Pesos dels models (centenars de MB) i prediccions per fotograma
+**/checkpoints/
+**/predictions/
+# Figures amb retalls de cares del dataset
+**/fig_exemples*
+# Entorn
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+# Adreça privada del servidor de FaceForensics++
+.ffpp_url
