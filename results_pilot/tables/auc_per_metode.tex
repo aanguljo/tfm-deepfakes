@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+ &  & Deepfakes & Face2Face & FaceSwap & NeuralTextures \\
+Model & Qualitat &  &  &  &  \\
+\midrule
+\multirow[t]{2}{*}{ViT-B/16} & c23 & 0{,}863 & 0{,}780 & 0{,}700 & 0{,}638 \\
+ & c40 & 0{,}774 & 0{,}669 & 0{,}639 & 0{,}570 \\
+\cmidrule(lr){1-6}
+\multirow[t]{2}{*}{Xception} & c23 & 0{,}859 & 0{,}825 & 0{,}710 & 0{,}711 \\
+ & c40 & 0{,}641 & 0{,}636 & 0{,}592 & 0{,}586 \\
+\bottomrule
+\end{tabular}
+}
+\caption{ROC-AUC per mètode de manipulació (originals contra cada mètode).}
+\label{tab:auc_metode}
+\end{table}

@@ -1,0 +1,12 @@
+# Linux, Windows, Mac amb Apple Silicon, Kaggle o Colab (Python 3.10-3.13)
+torch>=2.2
+torchvision>=0.17
+timm==1.0.*
+scikit-learn
+opencv-python-headless
+pandas
+matplotlib
+seaborn
+tqdm
+jupyter
+# facenet-pytorch s'instal·la a part amb --no-deps (vegeu README)

@@ -1,0 +1,4 @@
+split,Deepfakes,Face2Face,FaceSwap,NeuralTextures,Original,Fotogrames Reals,Fotogrames Manipulats
+train,64,64,64,64,64,512,512
+val,16,16,16,16,16,128,128
+test,40,40,40,40,40,320,1280

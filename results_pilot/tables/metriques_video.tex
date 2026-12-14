@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{llrrrrrrrr}
+\toprule
+ &  & AUC & Accuracy & BalAcc & Precision & Recall & F1 & FPR & FNR \\
+Model & Qualitat &  &  &  &  &  &  &  &  \\
+\midrule
+\multirow[t]{2}{*}{ViT-B/16} & c23 & 0{,}791 & 0{,}785 & 0{,}716 & 0{,}893 & 0{,}831 & 0{,}861 & 0{,}400 & 0{,}169 \\
+ & c40 & 0{,}701 & 0{,}765 & 0{,}516 & 0{,}805 & 0{,}931 & 0{,}864 & 0{,}900 & 0{,}069 \\
+\cmidrule(lr){1-10}
+\multirow[t]{2}{*}{Xception} & c23 & 0{,}823 & 0{,}770 & 0{,}697 & 0{,}885 & 0{,}819 & 0{,}851 & 0{,}425 & 0{,}181 \\
+ & c40 & 0{,}660 & 0{,}760 & 0{,}531 & 0{,}811 & 0{,}912 & 0{,}859 & 0{,}850 & 0{,}087 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Mètriques a test (nivell de vídeo, ensemble de 2 folds).}
+\label{tab:metriques_video}
+\end{table}
