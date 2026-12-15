@@ -10,12 +10,15 @@ El notebook compara una xarxa convolucional (Xception) i un transformer visual (
 |---|---|
 | `TFM_deepfakes_experiments.ipynb` | Notebook principal (preprocessament, entrenament, avaluació, estadística i figures) |
 | `TFM_deepfakes_experiments.py` | El mateix notebook en format text (jupytext), útil per revisar canvis |
-| `TFM_deepfakes_pilot_executat.ipynb` | Execució pilot amb les sortides reals (Mac Intel Core i7, només CPU) |
+| `TFM_deepfakes_mitja_executat.ipynb` | Execució de referència (configuració intermèdia) amb les sortides reals (Mac Intel Core i7, només CPU, unes 14 h) |
+| `TFM_deepfakes_pilot_executat.ipynb` | Execució pilot amb les sortides reals (prova de viabilitat) |
 | `download_ffpp.py` | Descarrega només els vídeos de FaceForensics++ que fa servir cada configuració |
-| `results_pilot/` | Taules (CSV i LaTeX), figures, configuració i resum de l'execució pilot |
+| `analisi_complementaria.py` | Recalcula, a partir de les prediccions desades pel notebook, el contrast exploratori i el bootstrap per parelles (sense tornar a entrenar) |
+| `results_mitja/` | Taules (CSV i LaTeX), figures, configuració i resum de l'execució de referència |
+| `results_pilot/` | El mateix per a l'execució pilot |
 | `requirements*.txt` | Dependències |
 
-Les dades, els retalls de cares, els pesos dels models i les prediccions per fotograma no s'inclouen (vegeu "Dades").
+Les dades, les figures amb retalls de cares, els pesos dels models i les prediccions per fotograma no s'inclouen (vegeu "Dades").
 
 ## Instal·lació
 
@@ -38,8 +41,8 @@ S'utilitza [FaceForensics++](https://github.com/ondyari/FaceForensics). Cal sol�
 Un cop acceptats els termes, els autors envien per correu l'enllaç al seu script oficial de descàrrega. L'adreça del servidor que hi apareix no es publica en aquest repositori: cal passar-la a `download_ffpp.py` amb `--base-url`, amb la variable d'entorn `FFPP_BASE_URL` o desant-la en un fitxer local `.ffpp_url` (exclòs de Git).
 
 ```bash
-python download_ffpp.py --preset pilot --base-url <URL>   # ~1.200 vídeos, ~1,3 GB
-python download_ffpp.py --preset mitja --base-url <URL>   # ~4.400 vídeos, ~5 GB
+python download_ffpp.py --preset pilot --base-url <URL>   # ~1.200 fitxers (600 vídeos en c23 i c40), ~1,3 GB
+python download_ffpp.py --preset mitja --base-url <URL>   # ~4.400 fitxers (2.200 vídeos en c23 i c40), ~5 GB
 ```
 
 L'script fa servir les particions oficials i la mateixa selecció aleatòria (llavor 42) que el notebook. Si s'interromp, es pot tornar a executar i continua on era.
@@ -57,16 +60,26 @@ Es trien a la primera cel·la de codi (`Config`):
 
 Cada fold desa un punt de control: si l'execució s'atura, en tornar-la a llançar es reprèn des de l'últim fold acabat.
 
-## Resultats del pilot
+## Resultats
 
-ROC-AUC a nivell de fotograma (IC 95 % per bootstrap per clústers):
+ROC-AUC a nivell de fotograma a la partició oficial de test completa (configuració `MITJA`, 2.200 vídeos; IC 95 % per bootstrap per clústers de vídeo):
 
-| Model | c23 | c40 |
-|---|---|---|
-| Xception | 0,776 [0,719–0,830] | 0,614 [0,549–0,683] |
-| ViT-B/16 | 0,745 [0,688–0,801] | 0,663 [0,593–0,733] |
+| Model | c23 | c40 | Caiguda |
+|---|---|---|---|
+| Xception | 0,949 [0,937–0,960] | 0,655 [0,621–0,692] | 0,295 |
+| ViT-B/16 | 0,918 [0,900–0,933] | 0,745 [0,712–0,778] | 0,173 |
 
-Són resultats d'un pilot amb un subconjunt reduït i s'han d'interpretar com a preliminars. El detall és a `results_pilot/`.
+A c23, Xception supera ViT-B/16 (diferència 0,032 [0,018–0,046]). Tots dos models perden rendiment a c40, però Xception en perd més, i a c40 ViT-B/16 obté una ROC-AUC més alta, tot i que el rendiment dels dos models hi és limitat. El detall és a `results_mitja/`.
+
+Limitacions: una sola execució (llavor 42), tres èpoques, sense cerca d'hiperparàmetres i un sol dataset. Els dos models també difereixen en resolució d'entrada, preentrenament i taxa d'aprenentatge, de manera que les diferències no es poden atribuir només a l'arquitectura.
+
+El contrast exploratori i la comprovació amb bootstrap per parelles es reprodueixen amb les prediccions per fotograma que desa el notebook en executar-lo (no es publiquen aquí perquè deriven de FaceForensics++):
+
+```bash
+python analisi_complementaria.py results_mitja/predictions/ensemble_frames.csv
+```
+
+El pilot (600 vídeos, test de 20 parelles) va donar ROC-AUC de 0,776 / 0,614 (Xception) i 0,745 / 0,663 (ViT-B/16) a c23 / c40; el detall és a `results_pilot/`.
 
 ## Referència del dataset
 
