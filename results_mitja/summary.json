@@ -1,0 +1,55 @@
+{
+  "n_videos": 2200,
+  "n_frames": 10400,
+  "face_detection": {
+    "mtcnn": 0.9999,
+    "anterior": 0.0001
+  },
+  "c40_source": {
+    "oficial": 2200
+  },
+  "auc": {
+    "Xception|c23": 0.9493,
+    "Xception|c40": 0.6547,
+    "ViT-B/16|c23": 0.9177,
+    "ViT-B/16|c40": 0.745
+  },
+  "tests": [
+    {
+      "hipotesi": "H1",
+      "contrast": "AUC Xception (c23) > 0,5",
+      "estimacio": 0.9493072385204082,
+      "p_holm": 0.002498750624687656,
+      "suportada": true
+    },
+    {
+      "hipotesi": "H1",
+      "contrast": "AUC ViT-B/16 (c23) > 0,5",
+      "estimacio": 0.9177400550063776,
+      "p_holm": 0.002498750624687656,
+      "suportada": true
+    },
+    {
+      "hipotesi": "H2",
+      "contrast": "AUC Xception - AUC ViT-B/16 (c23) diferent de 0",
+      "estimacio": 0.03156718351403065,
+      "p_holm": 0.002498750624687656,
+      "suportada": true
+    },
+    {
+      "hipotesi": "H3",
+      "contrast": "AUC Xception: c23 - c40 > 0",
+      "estimacio": 0.2945575573979593,
+      "p_holm": 0.002498750624687656,
+      "suportada": true
+    },
+    {
+      "hipotesi": "H3",
+      "contrast": "AUC ViT-B/16: c23 - c40 > 0",
+      "estimacio": 0.17274852519132655,
+      "p_holm": 0.002498750624687656,
+      "suportada": true
+    }
+  ],
+  "dry_run": false
+}

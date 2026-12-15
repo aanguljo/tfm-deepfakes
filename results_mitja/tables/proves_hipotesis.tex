@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{llrrrrrl}
+\toprule
+Hipòtesi & Contrast & Estimació & IC inf. & IC sup. & p (boot.) & p (Holm) & Suport \\
+\midrule
+H1 & AUC Xception (c23) $>$ 0,5 & 0{,}9493 & 0{,}9389 & -- & 0{,}0005 & 0{,}0025 & Sí \\
+H1 & AUC ViT-B/16 (c23) $>$ 0,5 & 0{,}9177 & 0{,}9029 & -- & 0{,}0005 & 0{,}0025 & Sí \\
+H2 & AUC Xception - AUC ViT-B/16 (c23) diferent de 0 & 0{,}0316 & 0{,}0183 & 0{,}0459 & 0{,}0010 & 0{,}0025 & Sí \\
+H3 & AUC Xception: c23 - c40 $>$ 0 & 0{,}2946 & 0{,}2625 & -- & 0{,}0005 & 0{,}0025 & Sí \\
+H3 & AUC ViT-B/16: c23 - c40 $>$ 0 & 0{,}1727 & 0{,}1488 & -- & 0{,}0005 & 0{,}0025 & Sí \\
+\bottomrule
+\end{tabular}
+}
+\caption{Contrast d'hipòtesis amb bootstrap per clústers de vídeo (B = 2000).}
+\label{tab:hipotesis}
+\end{table}

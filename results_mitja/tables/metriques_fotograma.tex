@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{llrrrrrrrr}
+\toprule
+ &  & AUC & Accuracy & BalAcc & Precision & Recall & F1 & FPR & FNR \\
+Model & Qualitat &  &  &  &  &  &  &  &  \\
+\midrule
+\multirow[t]{2}{*}{ViT-B/16} & c23 & 0{,}918 & 0{,}809 & 0{,}835 & 0{,}964 & 0{,}791 & 0{,}869 & 0{,}120 & 0{,}209 \\
+ & c40 & 0{,}745 & 0{,}780 & 0{,}639 & 0{,}854 & 0{,}875 & 0{,}864 & 0{,}597 & 0{,}125 \\
+\cmidrule(lr){1-10}
+\multirow[t]{2}{*}{Xception} & c23 & 0{,}949 & 0{,}894 & 0{,}872 & 0{,}957 & 0{,}909 & 0{,}932 & 0{,}165 & 0{,}091 \\
+ & c40 & 0{,}655 & 0{,}689 & 0{,}599 & 0{,}845 & 0{,}748 & 0{,}794 & 0{,}549 & 0{,}252 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Mètriques a test (nivell de fotograma, ensemble de 3 folds).}
+\label{tab:metriques_fotograma}
+\end{table}

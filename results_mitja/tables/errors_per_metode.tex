@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{llrrrrr}
+\toprule
+ &  & Original & Deepfakes & Face2Face & FaceSwap & NeuralTextures \\
+Model & Qualitat &  &  &  &  &  \\
+\midrule
+\multirow[t]{2}{*}{ViT-B/16} & c23 & 0{,}120 & 0{,}069 & 0{,}130 & 0{,}177 & 0{,}462 \\
+ & c40 & 0{,}597 & 0{,}041 & 0{,}138 & 0{,}085 & 0{,}238 \\
+\cmidrule(lr){1-7}
+\multirow[t]{2}{*}{Xception} & c23 & 0{,}165 & 0{,}044 & 0{,}077 & 0{,}069 & 0{,}176 \\
+ & c40 & 0{,}549 & 0{,}221 & 0{,}260 & 0{,}189 & 0{,}338 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Taxa d'error per mètode (Original = FPR; mètodes de manipulació = FNR).}
+\label{tab:errors_metode}
+\end{table}

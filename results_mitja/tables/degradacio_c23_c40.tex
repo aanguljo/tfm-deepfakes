@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+ & PSNR & SSIM & HF c23 & HF c40 \\
+Mètode &  &  &  &  \\
+\midrule
+Deepfakes & 31{,}9707 & 0{,}9099 & 0{,}0024 & 0{,}0019 \\
+Face2Face & 32{,}1005 & 0{,}9087 & 0{,}0023 & 0{,}0018 \\
+FaceSwap & 31{,}7238 & 0{,}9042 & 0{,}0024 & 0{,}0019 \\
+NeuralTextures & 32{,}7963 & 0{,}9196 & 0{,}0021 & 0{,}0018 \\
+Original & 32{,}0810 & 0{,}9092 & 0{,}0024 & 0{,}0019 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Degradació mesurada entre retalls aparellats c23 i c40 (mitjanes per mètode).}
+\label{tab:degradacio}
+\end{table}
