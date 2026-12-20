@@ -18,7 +18,6 @@
 # 7. Mètriques · 8. Proves d'hipòtesis · 9. Anàlisi d'errors · 10. Biaix (opcional) · 11. Exportació
 #
 # El mode `DRY_RUN=True` genera vídeos sintètics per comprovar que tot el flux s'executa de principi a fi.
-# **Els resultats del mode DRY_RUN no tenen cap valor experimental i no s'han d'incloure a la memòria.**
 
 # %%
 # !pip install -q timm==1.0.* scikit-learn opencv-python-headless pandas matplotlib seaborn tqdm
